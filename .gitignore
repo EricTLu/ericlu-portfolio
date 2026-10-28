@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.cache/
+.taste-skill/
+.impeccable/
+coverage/
+*.local
+.env*
+!.env.example
+.DS_Store

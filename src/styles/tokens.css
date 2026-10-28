@@ -1,0 +1,26 @@
+/* Semantic roles are shared by Tailwind utilities and custom compositions. */
+:root {
+  color-scheme: light;
+  --canvas: #f3f4f2; --surface: #ffffff; --ink: #171b1d;
+  --ink-secondary: #4f5a61; --accent: #245c4a;
+  --gutter: clamp(1.25rem, 4.5vw, 4rem);
+  --content-max: 90rem; --section-space: clamp(4rem, 8vw, 10rem);
+  --radius-control: .375rem;
+  --duration-fast: 160ms; --duration-normal: 240ms;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #101214; --surface: #1b1f22; --ink: #f2f4f5;
+  --ink-secondary: #adb6bc; --accent: #a5d7c5;
+}
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-primary: var(--ink);
+  --color-secondary: var(--ink-secondary);
+  --color-accent: var(--accent);
+  --font-sans: 'Geist Variable', sans-serif;
+  --text-body: clamp(1rem, .95rem + .2vw, 1.125rem);
+}
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
