@@ -4,10 +4,10 @@ export const THEME_KEY = 'ericlu-theme'
 export const DARK_QUERY = '(prefers-color-scheme: dark)'
 
 export function parsePreference(value: string | null): ThemePreference {
-  return value === 'light' || value === 'dark' ? value : 'system'
+  return value === 'light' || value === 'dark' || value === 'system' ? value : 'dark'
 }
 export function readPreference(): ThemePreference {
-  try { return parsePreference(localStorage.getItem(THEME_KEY)) } catch { return 'system' }
+  try { return parsePreference(localStorage.getItem(THEME_KEY)) } catch { return 'dark' }
 }
 export function resolveTheme(preference: ThemePreference, systemDark: boolean): ResolvedTheme {
   return preference === 'system' ? systemDark ? 'dark' : 'light' : preference

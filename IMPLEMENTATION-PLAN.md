@@ -51,3 +51,7 @@ Each phase produces a small reviewable diff and focused commit after checks. Pro
 
 ## Foundation checkpoint — 2026-10-28
 Eric approved the overall direction and requested Foundation (called Phase 1 in the follow-up). Foundation implementation and validation are complete; see FOUNDATION-VALIDATION.md. Full section implementation remains pending. Do not commit or push until Eric reviews this checkpoint.
+
+
+## Cinematic homepage checkpoint — 2026-10-28
+Foundation committed locally as a66d9b6 after authorization. Phase 2 implements the approved Inside the Interface hero with a real signal calculation, blue-violet themes and compact theme picker. Other website sections remain unimplemented. Phase 2 changes must remain uncommitted until reviewed; do not push.

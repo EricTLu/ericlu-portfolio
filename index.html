@@ -10,10 +10,11 @@
     <script>
       // Resolve before styles paint. Storage may be unavailable in private contexts.
       (() => {
-        let preference = 'system';
-        try { preference = localStorage.getItem('ericlu-theme') || 'system'; } catch {}
-        const theme = preference === 'light' || preference === 'dark'
-          ? preference : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        let preference = 'dark';
+        try { preference = localStorage.getItem('ericlu-theme') || 'dark'; } catch {}
+        const theme = preference === 'system'
+          ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : preference === 'light' ? 'light' : 'dark';
         document.documentElement.dataset.theme = theme;
         document.documentElement.style.colorScheme = theme;
         document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#101214' : '#F3F4F2';

@@ -9,6 +9,8 @@ export function setMedia(query: string, matches: boolean) {
   entry.dispatchEvent(new Event('change'))
 }
 beforeEach(() => {
+  vi.stubGlobal('scrollTo', vi.fn())
+  vi.stubGlobal('IntersectionObserver', class { observe() {} unobserve() {} disconnect() {} })
   localStorage.clear()
   media.clear()
   vi.stubGlobal('matchMedia', (query: string) => {

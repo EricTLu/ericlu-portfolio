@@ -13,6 +13,7 @@ export const projectCandidates = [
 
 // Add navigation items only when their destinations are implemented.
 export const navigation = [
-  { label: 'Overview', href: '#overview' },
+  { label: 'Overview', href: '/' },
+  { label: 'Projects', href: '/projects' },
   { label: 'GitHub', href: portfolio.github },
 ] as const

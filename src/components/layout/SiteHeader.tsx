@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import { navigation, portfolio } from '../../content/portfolio'
 import { Container } from './Container'
 import { ThemeControl } from '../ui/ThemeControl'
@@ -16,7 +17,7 @@ export function SiteHeader() {
     if (event.key === 'Escape' && open) { setOpen(false); toggle.current?.focus() }
   }}>
     <Container className="header-inner">
-      <a href="#overview" className="wordmark" aria-label={`${portfolio.name} — overview`}>Eric Lu<span aria-hidden="true">.</span></a>
+      <Link to="/" className="wordmark" aria-label={`${portfolio.name} — overview`}>Eric Lu<span aria-hidden="true">.</span></Link>
       <button ref={toggle} className="menu-toggle" type="button" aria-expanded={open}
         aria-controls="site-navigation" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -25,7 +26,7 @@ export function SiteHeader() {
       </button>
       <div id="site-navigation" className="navigation-panel" data-open={open}>
         <nav aria-label="Main navigation"><ul>{navigation.map(item => <li key={item.href}>
-          <a href={item.href} onClick={() => setOpen(false)}>{item.label}</a>
+          {item.href.startsWith('/') ? <NavLink to={item.href} end={item.href === '/'} onClick={() => setOpen(false)}>{item.label}</NavLink> : <a href={item.href} onClick={() => setOpen(false)}>{item.label}</a>}
         </li>)}</ul></nav>
         <ThemeControl />
       </div>

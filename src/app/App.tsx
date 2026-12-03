@@ -1,20 +1,15 @@
+import { useEffect, useRef } from 'react'
+import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
-import { Section } from '../components/layout/Section'
-import { TextLink } from '../components/ui/TextLink'
-import { portfolio } from '../content/portfolio'
 
-// A foundation specimen, not the finished Home section.
 export function App() {
-  return <AppShell>
-    <Section id="overview" labelledBy="page-title" className="identity">
-      <h1 id="page-title">Eric Lu<span aria-hidden="true">.</span></h1>
-      <div className="identity-details">
-        <p className="identity-intro">{portfolio.field} student<br />at {portfolio.university}.</p>
-        <div className="identity-aside">
-          <p className="text-secondary">Interested in software engineering<br className="desktop-break" /> and software development.</p>
-          <TextLink href={portfolio.github}>Explore my GitHub</TextLink>
-        </div>
-      </div>
-    </Section>
-  </AppShell>
+  const location = useLocation()
+  const previous = useRef(location.pathname)
+  useEffect(() => {
+    const heading = document.querySelector<HTMLElement>('main h1')
+    document.title = `${(heading?.getAttribute('aria-label') || heading?.textContent?.trim()) || 'Portfolio'} — Eric Lu`
+    if (previous.current !== location.pathname) heading?.focus({ preventScroll: true })
+    previous.current = location.pathname
+  }, [location.key])
+  return <div className={location.pathname === '/projects/drawing-by-drew' ? 'world-drew' : undefined}><AppShell><Outlet /><ScrollRestoration /></AppShell></div>
 }

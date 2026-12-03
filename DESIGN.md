@@ -1,29 +1,37 @@
-# Proposed design system — Software, revealed
+# Design system — Software, revealed
 
-Status: overall concept approved, 2026-10-28. Foundation implementation uses the palette below and self-hosted Geist. Full section compositions remain planned. Surface mode: Experience, with a clear route to project evidence and contact.
+Status: “Inside the Interface” hero direction approved, 2026-10-28. Foundation and Home hero use the palette below and accepted self-hosted Geist typography. Phase 2 remains uncommitted for user review; About, Projects, Skills, Experience, and Contact compositions remain planned. Surface mode: Experience, with future routes to project evidence and contact.
 
 ## Concept
-Present Eric's software as an exhibition of things he has made. The cinematic effect comes from scale, pacing, and detailed views of real interfaces. The signature interaction lets a visitor switch a featured project between its visible interface and an explanation of how it works. This concept is conditional on receiving a real project; no fictional architecture or performance figures.
+Present Eric's software as an exhibition of things he has made. The cinematic effect comes from scale, pacing, and detailed views of real interfaces. The implemented signature interaction lets a visitor switch a working Signal study between Interface and Structure, exposing the real computation behind its visible output. Future project-specific interface/structure views remain conditional on receiving verified project evidence; no fictional architecture or performance figures.
 
 Borrow Apple's clarity of focal point and progressive disclosure. Retain a personal editorial voice and a conventional reading path. Avoid stock device mockups, floating neon objects, decorative code rain, invented dashboards, identical cards, skill percentages, and generic marketing claims.
 
-## Visual tokens (starting values, validate in rendered UI)
+## Visual tokens (implemented foundation and hero)
 | Role | Dark | Light |
 | --- | --- | --- |
 | Canvas | #101214 | #F3F4F2 |
 | Surface | #1B1F22 | #FFFFFF |
 | Primary ink | #F2F4F5 | #171B1D |
 | Secondary ink | #ADB6BC | #4F5A61 |
-| Accent | #A5D7C5 | #245C4A |
+| Accent | #AEB4FF | #5053B5 |
+| Exhibit | #15171E | #E8E9F1 |
+| Plate | #20232E | #FFFFFF |
+| Alternate plate | #1B1E28 | #F2F3F8 |
+| Wave | #AEB4FF | #5659C9 |
+| Stroke | #343849 | #D7D9E5 |
 
-Spend accent on links, focus, selected state, and one meaningful interaction. Theme roles are semantic CSS variables; no ad hoc palette per section. Start from system theme, expose an accessible explicit switch, persist the preference, and initialize before paint. Review screenshots and contrast independently in both modes. Never simply invert project images.
+Spend accent on links, focus, selected state, and one meaningful interaction. Theme roles are semantic CSS variables; no ad hoc palette per section. Start in dark mode for first-time visits, expose an accessible explicit switch, persist the preference, and initialize before paint. Review screenshots and contrast independently in both modes. Never simply invert project images.
 
-Typography: shortlist a single expressive sans family, such as Geist Sans or an equivalent licensed grotesk; select after a real-content specimen. Use only required self-hosted WOFF2 weights with license retained. Body 18px desktop/16px mobile, 1.55 line height, 60–68ch measure. Hero approximately 64–144px fluid, section titles 36–64px; fit actual text at narrow widths and zoom. Tighten display tracking modestly. Use monospace only for actual code.
+Typography: accepted self-hosted Geist Variable with sans-serif fallback and retained license. The implemented body uses `clamp(1rem, .95rem + .2vw, 1.125rem)` at 1.55 line height. The name uses `clamp(4.5rem, 7.7vw, 8rem)`, weight 500, line height 1, and -.04em tracking. On mobile it uses `clamp(4.5rem, 15vw, 7rem)`. The statement uses `clamp(2.5rem, 4.2vw, 4.3rem)` with -.035em tracking and 1.08 line height; mobile resolves to 2rem. Hero biography uses `clamp(1.125rem, 1.5vw, 1.4rem)` at 1.5 line height. Interest copy is 1rem with a 35–36ch measure. Readouts use tabular numbers. Use monospace only for the actual equation/code. Longer-form body measure of 60–68ch remains guidance for future sections.
 
-Layout: 12-column desktop, 6 tablet, 4 mobile; one consistent outer frame. Proposed gutter 24–64px desktop and 20px mobile; content cap 1440px. Spacing scale 4, 8, 12, 16, 24, 32, 48, 64, 96, 144. Section spacing 96–160px desktop, 64–96px mobile, adjusted for content. Composition may be asymmetric inside the frame. Avoid large empty screens. Square media; consistent restrained corner treatment for controls; no universal card container.
+Layout: the implemented shared frame caps content at 90rem with `clamp(1.25rem, 4.5vw, 4rem)` gutters. Home uses an asymmetric `.82fr 1.18fr` desktop split, a fluid 2–5rem gap, and 650px minimum height. At 67rem it tightens to `.8fr 1.2fr`; below 47.999rem it becomes one column with natural height and stacked inputs. Other sections should share the frame without inheriting the hero composition. The section-spacing token is `clamp(4rem, 8vw, 10rem)`; future compositions remain pending.
+
+Depth comes from tonal surfaces and fine strokes, without shadows. The signal exhibit uses 1rem corners, interior plates .75rem, and selected controls .25rem; the foundation control-radius token is .375rem. Structure separates the plates with small opposite translations/rotations and reveals the equation. Do not generalize this instrument frame into a universal card container.
 
 ## Section compositions
-- Home: large Eric Lu wordmark, factual Computer Science student descriptor, clear work link; eventually one authentic project view as focal media. Name and navigation remain readable without waiting for animation.
+- Home — implemented: large Eric Lu name, factual Stony Brook Computer Science descriptor and software interests, verified GitHub link, and working Signal study. Two native sliders control 1–8 cycles and amplitude 0–1 in .05 steps; 128 samples drive the SVG and calculated peak/RMS. Interface/Structure reveals the current equation; Reset restores defaults. Name and navigation remain readable without waiting for animation. This demonstrates real computation without claiming an unverified project. DrawingByDrew remains unrendered.
+- Remaining section compositions below are planned, not implemented.
 - About: editorial text beside a compact academic record; optional portrait only when provided. Personal details carry the voice.
 - Projects: one full-width lead case study; subsequent projects vary between a split composition and a wide annotated artifact. Each has problem, contribution, engineering decision, evidence and working links. No repeated card grid. A visual/source explanation switch is the signature interaction, usable by keyboard and touch.
 - Skills: concise capability groups with links to project evidence. No self-rated progress bars or logo wall.
@@ -31,9 +39,11 @@ Layout: 12-column desktop, 6 tablet, 4 mobile; one consistent outer frame. Propo
 - Contact: large, direct closing invitation and real contact links. Start with email and social links; a form requires a real delivery service and failure states.
 
 ## Motion contract
-One signature sequence, then restrained feedback. Controls approximately 120–180ms; small transitions 180–240ms; editorial reveals 400–600ms maximum with short travel. Start with CSS for feedback and Motion for stateful choreography. Animate transform/opacity where practical and measure expensive effects. No scroll hijacking, custom cursor, mandatory intro, or hidden content awaiting scroll. User input can interrupt animation.
+One signature sequence, then restrained feedback. Implemented feedback tokens are 160ms and 240ms with `cubic-bezier(.23, 1, .32, 1)`. The hero uses CSS entrances of 700ms for identity and 850ms for the exhibit, with short travel and initially visible content; these intentionally supersede the provisional 400–600ms reveal guidance for this surface. Plate transforms transition over 460ms. No Motion, GSAP, or Three.js dependencies are installed; introduce a library only for a concrete later need. Animate transform/opacity where practical and measure expensive effects. No scroll hijacking, custom cursor, mandatory intro, or hidden content awaiting scroll. User input can interrupt animation.
 
-Reduced motion removes travel, parallax, pinning and autoplay while retaining all content and state feedback. Hover embellishments require fine pointer/hover support; no information is hover-only. Mobile uses a deliberate linear composition, not a shrunk desktop scene.
+Reduced motion disables animation and transitions and removes the separated-plate transforms while retaining all content, the equation, and functional controls. Hover embellishments require fine pointer/hover support; no information is hover-only. Mobile uses a deliberate linear composition, not a shrunk desktop scene.
+
+The header links only to implemented destinations. A compact Theme disclosure preserves Light, Dark, and System choices. Native buttons expose selected states; inputs retain labels and current accessible values. Focus uses a 2px accent outline with 5px offset.
 
 ## Quality gates per section
 Review at 390, 768 and 1440px plus narrow 320px and 200% zoom where meaningful. Keyboard-only navigation, visible focus, semantic headings, skip link, accessible names, and touch targets around 44px. Aim for WCAG 2.2 AA; measure contrast, never assert compliance from palette values alone. Review both themes and reduced motion in the production build. Test Safari and Chromium; verify on a physical phone when available.

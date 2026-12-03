@@ -1,18 +1,20 @@
 /* Semantic roles are shared by Tailwind utilities and custom compositions. */
 :root {
   color-scheme: light;
-  --canvas: #f3f4f2; --surface: #ffffff; --ink: #171b1d;
-  --ink-secondary: #4f5a61; --accent: #245c4a;
+  --canvas: #f4ebdd; --surface: #fff9ef; --ink: #251316;
+  --ink-secondary: #65504a; --accent: #795a2b;
   --gutter: clamp(1.25rem, 4.5vw, 4rem);
   --content-max: 90rem; --section-space: clamp(4rem, 8vw, 10rem);
+  --font-display: Georgia, 'Times New Roman', serif;
   --radius-control: .375rem;
+  --exhibit: #e8ddcb; --plate: #fff9ef; --plate-alt: #efe4d3; --wave: #795a2b; --stroke: #cdbda6;
   --duration-fast: 160ms; --duration-normal: 240ms;
   --ease-out: cubic-bezier(.23, 1, .32, 1);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --canvas: #101214; --surface: #1b1f22; --ink: #f2f4f5;
-  --ink-secondary: #adb6bc; --accent: #a5d7c5;
+  --canvas: #251316; --surface: #1c1515; --ink: #f4ebdd;
+  --ink-secondary: #c5b5a7; --exhibit: #1b1314; --plate: #302023; --plate-alt: #271b1d; --wave: #c6a66b; --stroke: #564138; --accent: #c6a66b;
 }
 @theme inline {
   --color-canvas: var(--canvas);
