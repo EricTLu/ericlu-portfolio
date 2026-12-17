@@ -66,7 +66,7 @@ export function Home() {
       <motion.section id="about" className="home-block" aria-labelledby="about-title" {...rise()}>
         <h2 id="about-title">About</h2>
         <div><p className="about-text">{about.join(' ')}</p>
-          <h3>{coursework.term} coursework</h3>
+          <h3>Relevant coursework</h3>
           <ul className="plain-list">{coursework.courses.map(course => {
             const project = projects.find(item => item.course === course.code)
             return <li key={course.code}><span className="course-code">{course.code}</span> {course.title}{project && <> <ProjectLink className="course-project" to={`/projects/${project.slug}`}>capstone: {project.title} →</ProjectLink></>}</li>

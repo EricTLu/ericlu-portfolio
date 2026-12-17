@@ -17,7 +17,6 @@ export const about = [
 ] as const
 
 export const coursework = {
-  term: 'Fall 2026',
   courses: [
     { code: 'CSE 332', title: 'Introduction to Visualization' },
     { code: 'CSE 351', title: 'Introduction to Data Science' },
