@@ -73,15 +73,28 @@ describe('project routes', () => {
     expect(screen.queryByRole('button', { name: 'Java' })).toBeNull()
     expect(screen.getByRole('link', { name: /capstone: Campus Transit Analytics Dashboard/ })).toHaveAttribute('href', '/projects/campus-transit-dashboard')
   })
-  it('tells each project as a story on the homepage, with chapter links and a case-study link', () => {
+  it('lets visitors jump to any project on the homepage explorer, by click or arrow keys', async () => {
     visit('/')
-    const chapters = screen.getByRole('navigation', { name: 'Project chapters' })
-    expect(within(chapters).getAllByRole('link').map(link => link.getAttribute('href'))).toEqual(projects.map(p => `#story-${p.slug}`))
-    for (const project of projects) {
-      const story = document.getElementById(`story-${project.slug}`)!
-      expect(within(story).getByRole('heading', { level: 3, name: project.title })).toBeInTheDocument()
-      expect(within(story).getByText(project.problem)).toBeInTheDocument()
-      expect(within(story).getByRole('link', { name: /Read the case study/ })).toHaveAttribute('href', `/projects/${project.slug}`)
-    }
+    const user = userEvent.setup()
+    const list = screen.getByRole('tablist', { name: 'Projects' })
+    const tabs = within(list).getAllByRole('tab')
+    expect(tabs).toHaveLength(projects.length)
+    const panel = () => screen.getByRole('tabpanel')
+    expect(within(panel()).getByRole('heading', { level: 3 })).toHaveTextContent(projects[0].title)
+    // Jump straight to the last project without passing through the others.
+    await user.click(tabs[2])
+    expect(tabs[2]).toHaveAttribute('aria-selected', 'true')
+    expect(within(panel()).getByRole('heading', { level: 3 })).toHaveTextContent(projects[2].title)
+    expect(within(panel()).getByText(projects[2].problem)).toBeInTheDocument()
+    expect(within(panel()).getByRole('link', { name: /Read the case study/ })).toHaveAttribute('href', `/projects/${projects[2].slug}`)
+    // Flip through that project's screens.
+    const screens = within(panel()).getAllByRole('button', { name: /^Screen \d of/ })
+    await user.click(screens[1])
+    expect(screens[1]).toHaveAttribute('aria-pressed', 'true')
+    // Arrow keys move between projects.
+    act(() => tabs[2].focus())
+    await user.keyboard('{ArrowUp}')
+    expect(tabs[1]).toHaveFocus()
+    expect(within(panel()).getByRole('heading', { level: 3 })).toHaveTextContent(projects[1].title)
   })
 })

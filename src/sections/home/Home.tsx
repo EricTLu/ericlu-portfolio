@@ -7,7 +7,7 @@ import { about, coursework, honors, portfolio } from '../../content/portfolio'
 import { startPond } from './intro/pixelPond'
 import { startPoints, type Points } from './intro/dataPoints'
 import { SkillMap } from './SkillMap'
-import { StoryProjects } from './StoryProjects'
+import { ProjectExplorer } from './ProjectExplorer'
 
 /** The pixel pond with the dotted name floating on it. The koi keep clear of the name and the text. */
 function useIntro(reduced: boolean) {
@@ -60,7 +60,7 @@ export function Home() {
     <Container>
       <section id="work" className="home-feature" aria-labelledby="work-title">
         <div className="feature-heading"><h2 id="work-title">Projects</h2><ProjectLink to="/projects">Browse all in the selector →</ProjectLink></div>
-        <StoryProjects />
+        <ProjectExplorer />
       </section>
 
       <motion.section id="about" className="home-block" aria-labelledby="about-title" {...rise()}>

@@ -90,17 +90,17 @@ export const projects: readonly Project[] = [
     context: 'Interactive decision game for CSE 312',
     period: 'Apr 2026',
     tech: ['React', 'TypeScript', 'Vite', 'Firebase'],
-    summary: 'A mobile-first game where left/right business choices shape four hidden stats, with a live dashboard for the class.',
-    cover: null,
+    summary: 'A mobile-first game where left/right business choices shape four stats, with a live dashboard for the class.',
+    cover: { src: '/projects/run-a-business/start-desktop.jpg', alt: 'The Run a Business start screen: a large title, Play and Presentation Mode buttons, and a card with a QR code for playing on a phone.', caption: 'The start screen, with a QR code so the audience can join from their phones.', width: 1440, height: 900 },
     coverMark: 'Left / Right',
     problem: 'A game for a class presentation: the audience plays on their phones while the presenter’s screen shows how the class played.',
     did: [
-      'Built a mobile-first game in which left/right business choices apply formula-based effects to four hidden stats that determine the ending.',
+      'Built a mobile-first game in which left/right business choices apply formula-based effects to four stats that determine the ending.',
       'Stored each run in Firebase Realtime Database.',
       'Built a desktop host dashboard and a presentation mode that show class-wide averages, with a QR code so the audience could play.',
     ],
     decisions: [
-      { title: 'Choices, not numbers', body: 'Players only see two options at a time. Each choice applies formula-based effects to four hidden stats, and those stats decide the ending.' },
+      { title: 'Two choices at a time', body: 'Players pick between just two options at a time. Each choice applies formula-based effects to four stats, and those stats decide the ending.' },
       { title: 'A QR code on the presentation screen', body: 'Presentation mode shows a QR code so the audience could open the game on their own phones and play during the talk.' },
     ],
     result: 'The game is live on Vercel. Runs are stored in Firebase, and presentation mode shows the class-wide averages.',
@@ -108,7 +108,10 @@ export const projects: readonly Project[] = [
       { label: 'Live demo', href: 'https://cse-312-project-running-a-business.vercel.app' },
       { label: 'Code', href: 'https://github.com/EricTLu/CSE-312-Project-Running-a-Business-' },
     ],
-    gallery: [],
+    gallery: [
+      { src: '/projects/run-a-business/run-mobile.jpg', alt: 'A run in progress on a phone: a pixel-art runner on a two-lane road choosing between “Lower your prices” on the left and “Run targeted ads” on the right, with left and right arrow buttons and four stat bars below.', caption: 'A run on a phone: pick the left or right lane before each option.', format: 'mobile', width: 780, height: 1688 },
+      { src: '/projects/run-a-business/presentation-desktop.jpg', alt: 'Presentation mode on slide 5 of 10, titled Data: total runs, average profit, visibility, dependence and strain, a live interpretation panel, and a QR code. All values are zero because no runs had come in when this was captured.', caption: 'Presentation mode’s live data slide, which fills with class-wide averages as runs come in (captured before any had).', format: 'wide', width: 1440, height: 900 },
+    ],
   },
 ]
 
