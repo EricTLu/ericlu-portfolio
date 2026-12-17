@@ -2,11 +2,14 @@ import { assetUrl } from '../../content/assetUrl'
 import type { CSSProperties } from 'react'
 import type { Project } from '../../content/projects'
 
-export function ProjectVisual({ project }: { project: Project }) {
-  return <div className={`project-visual ${project.media.kind === 'image' ? 'project-visual-photo' : ''}`} style={{ viewTransitionName: `project-${project.slug}` } as CSSProperties}>
-    {project.media.kind === 'image'
-      ? <img src={assetUrl(project.media.src)} alt={project.media.alt} width={1440} height={1000} />
-      : <><span className="project-visual-word" aria-hidden="true">{project.slug === 'drawing-by-drew' ? 'D / D' : 'C'}</span>
-        <span className="project-visual-caption">{project.media.caption}</span></>}
+/** A project's cover: its real screenshot, or a typographic cover when no screenshot exists yet. */
+export function ProjectVisual({ project, eager = false }: { project: Project; eager?: boolean }) {
+  const style = { viewTransitionName: `project-${project.slug}` } as CSSProperties
+  if (project.cover) return <div className="project-visual project-visual-photo" style={style}>
+    <img src={assetUrl(project.cover.src)} alt={project.cover.alt} width={project.cover.width} height={project.cover.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </div>
+  return <div className="project-visual project-visual-type" style={style} aria-hidden="true">
+    <span className="project-visual-word">{project.coverMark}</span>
+    <span className="project-visual-caption">{project.tech.slice(0, 3).join(' · ')}</span>
   </div>
 }

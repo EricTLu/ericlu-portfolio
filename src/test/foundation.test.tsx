@@ -15,11 +15,11 @@ const renderThemes = () => {
   return result
 }
 describe('theme behavior', () => {
-  it('starts in dark mode on a first visit even with a light OS theme', () => {
-    setMedia(DARK_QUERY, false)
+  it('starts in light mode on a first visit even with a dark OS theme', () => {
+    setMedia(DARK_QUERY, true)
     renderThemes()
-    expect(document.documentElement.dataset.theme).toBe('dark')
-    expect(screen.getByRole('button', { name: 'Dark' })).toHaveAttribute('aria-pressed', 'true')
+    expect(document.documentElement.dataset.theme).toBe('light')
+    expect(screen.getByRole('button', { name: 'Light' })).toHaveAttribute('aria-pressed', 'true')
   })
   it('follows OS changes in system mode', () => {
     localStorage.setItem(THEME_KEY, 'system')
@@ -52,12 +52,12 @@ describe('theme behavior', () => {
     renderThemes()
     expect(document.documentElement.dataset.theme).toBe('dark')
   })
-  it('falls back to dark for an invalid saved preference', () => {
+  it('falls back to light for an invalid saved preference', () => {
     localStorage.setItem(THEME_KEY, 'invalid')
-    setMedia(DARK_QUERY, false)
+    setMedia(DARK_QUERY, true)
     renderThemes()
-    expect(document.documentElement.dataset.theme).toBe('dark')
-    expect(screen.getByRole('button', { name: 'Dark' })).toHaveAttribute('aria-pressed', 'true')
+    expect(document.documentElement.dataset.theme).toBe('light')
+    expect(screen.getByRole('button', { name: 'Light' })).toHaveAttribute('aria-pressed', 'true')
   })
   it('works when storage reads and writes throw', async () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('blocked') })
@@ -68,10 +68,10 @@ describe('theme behavior', () => {
   })
   it('responds to another tab and to storage being cleared', () => {
     renderThemes()
-    act(() => window.dispatchEvent(new StorageEvent('storage', { key: THEME_KEY, newValue: 'light' })))
-    expect(document.documentElement.dataset.theme).toBe('light')
-    act(() => window.dispatchEvent(new StorageEvent('storage', { key: null })))
+    act(() => window.dispatchEvent(new StorageEvent('storage', { key: THEME_KEY, newValue: 'dark' })))
     expect(document.documentElement.dataset.theme).toBe('dark')
+    act(() => window.dispatchEvent(new StorageEvent('storage', { key: null })))
+    expect(document.documentElement.dataset.theme).toBe('light')
   })
 })
 describe('navigation', () => {
@@ -90,7 +90,7 @@ describe('navigation', () => {
     const user = userEvent.setup()
     const toggle = screen.getByRole('button', { name: 'Menu' })
     await user.click(toggle)
-    fireEvent.click(screen.getByRole('link', { name: /^Overview$/ }))
+    fireEvent.click(screen.getByRole('link', { name: /^Projects$/ }))
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
     await user.click(toggle)
     act(() => setMedia('(min-width: 48rem)', true))
@@ -102,7 +102,7 @@ describe('navigation', () => {
       expect(document.getElementById(link.hash.slice(1))).not.toBeNull()
     }
     expect(screen.getByRole('heading', { level: 1 })).toHaveAccessibleName('Eric Lu')
-    expect(screen.getByText(/at Stony Brook University/)).toBeInTheDocument()
+    expect(screen.getByText(/maps and linked visualizations/)).toBeInTheDocument()
     expect(screen.queryByRole('slider')).not.toBeInTheDocument()
   })
 })

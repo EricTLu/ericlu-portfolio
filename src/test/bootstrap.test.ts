@@ -12,10 +12,10 @@ it.each([
   run({ getItem: () => stored }, () => ({ matches: dark }))
   expect(document.documentElement.dataset.theme).toBe(resolveTheme(parsePreference(stored), dark))
 })
-it('paints dark even if storage is denied', () => {
+it('paints light even if storage is denied', () => {
   document.head.innerHTML = '<meta name="theme-color" content="">'
   new Function('localStorage', 'matchMedia', bootstrap)(
-    { getItem: () => { throw new Error('blocked') } }, () => ({ matches: false }),
+    { getItem: () => { throw new Error('blocked') } }, () => ({ matches: true }),
   )
-  expect(document.documentElement.dataset.theme).toBe('dark')
+  expect(document.documentElement.dataset.theme).toBe('light')
 })

@@ -26,7 +26,7 @@ export function SiteHeader() {
       </button>
       <div id="site-navigation" className="navigation-panel" data-open={open}>
         <nav aria-label="Main navigation"><ul>{navigation.map(item => <li key={item.href}>
-          {item.href.startsWith('/') ? <NavLink to={item.href} end={item.href === '/'} onClick={() => setOpen(false)}>{item.label}</NavLink> : <a href={item.href} onClick={() => setOpen(false)}>{item.label}</a>}
+          {item.href.includes('#') ? <Link to={item.href} onClick={() => setOpen(false)}>{item.label}</Link> : <NavLink to={item.href} onClick={() => setOpen(false)}>{item.label}</NavLink>}
         </li>)}</ul></nav>
         <ThemeControl />
       </div>

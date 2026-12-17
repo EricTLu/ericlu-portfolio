@@ -3,21 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Eric Lu — Computer Science student at Stony Brook University, interested in software engineering and software development." />
+    <meta name="description" content="Eric Lu designs and builds interactive, data-driven interfaces, especially maps and linked visualizations. Computer Science at Stony Brook University." />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#101214" />
-    <title>Eric Lu — Software, revealed</title>
+    <meta name="theme-color" content="#fbfaff" />
+    <title>Eric Lu — Portfolio</title>
     <script>
       // Resolve before styles paint. Storage may be unavailable in private contexts.
       (() => {
-        let preference = 'dark';
-        try { preference = localStorage.getItem('ericlu-theme') || 'dark'; } catch {}
+        let preference = 'light';
+        try { preference = localStorage.getItem('ericlu-theme') || 'light'; } catch {}
         const theme = preference === 'system'
           ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-          : preference === 'light' ? 'light' : 'dark';
+          : preference === 'dark' ? 'dark' : 'light';
         document.documentElement.dataset.theme = theme;
         document.documentElement.style.colorScheme = theme;
-        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#101214' : '#F3F4F2';
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0f0d14' : '#fbfaff';
       })();
     </script>
   </head>
