@@ -34,7 +34,7 @@ export const projects: readonly Project[] = [
     period: 'Oct – Nov 2026',
     tech: ['D3.js', 'Leaflet', 'GeoJSON', 'JavaScript', 'Python'],
     summary: 'A single-screen geographic interface for exploring campus bus data: a Leaflet map linked to four coordinated D3 views.',
-    cover: null,
+    cover: { src: '/projects/transit/overview-desktop.jpg', alt: 'The SBU Transit Analytics dashboard: a campus map with colored bus routes and GPS points on the left, a route delay comparison bar chart at top right, and a time-of-day delay line chart at bottom right.', caption: 'The full dashboard: the campus map beside linked delay charts.', width: 1440, height: 900 },
     coverMark: 'Map + 4 linked views',
     problem: 'Campus bus data comes from separate sources: live vehicle positions, arrival predictions, and a static schedule. This project brings them onto one screen for exploring routes, stops, and timing.',
     role: 'I designed the interface, collected the data, specified the requirements, directed iterative development, and validated the dashboard through browser testing and review of automated test results.',
@@ -50,7 +50,9 @@ export const projects: readonly Project[] = [
     result: 'A working single-screen dashboard built on 3,611 GPS observations and 2,168 matched arrival predictions, validated through browser testing and review of automated test results.',
     links: [],
     linkNote: 'The repository is private coursework, so there is no public code or live demo.',
-    gallery: [],
+    gallery: [
+      { src: '/projects/transit/brushed-desktop.jpg', alt: 'The same dashboard with an afternoon time range brushed on the time-of-day chart. The map now shows only the GPS points from that window, and the bar chart overlays that window’s delays on the faded full-day bars.', caption: 'Brushing a time range on the line chart highlights the matching GPS points on the map and updates the bar chart.', format: 'wide', width: 1440, height: 900 },
+    ],
   },
   {
     slug: 'drawing-by-drew',
