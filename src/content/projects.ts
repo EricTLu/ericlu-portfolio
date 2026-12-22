@@ -29,7 +29,7 @@ export const projects: readonly Project[] = [
   {
     slug: 'campus-transit-dashboard',
     title: 'Campus Transit Analytics Dashboard',
-    context: 'CSE 332 capstone',
+    context: 'Archived · CSE 332 capstone',
     course: 'CSE 332',
     period: 'Oct – Nov 2026',
     tech: ['D3.js', 'Leaflet', 'GeoJSON', 'JavaScript', 'Python'],
@@ -49,7 +49,7 @@ export const projects: readonly Project[] = [
     ],
     result: 'A working single-screen dashboard built on 3,611 GPS observations and 2,168 matched arrival predictions, validated through browser testing and review of automated test results.',
     links: [],
-    linkNote: 'The repository is private coursework, so there is no public code or live demo.',
+    linkNote: 'Archived project; the hosted demo is paused. The repository is private coursework. Screenshots preserve the interface.',
     gallery: [
       { src: '/projects/transit/brushed-desktop.jpg', alt: 'The same dashboard with an afternoon time range brushed on the time-of-day chart. The map now shows only the GPS points from that window, and the bar chart overlays that window’s delays on the faded full-day bars.', caption: 'Brushing a time range on the line chart highlights the matching GPS points on the map and updates the bar chart.', format: 'wide', width: 1440, height: 755 },
     ],
@@ -89,10 +89,10 @@ export const projects: readonly Project[] = [
   {
     slug: 'run-a-business',
     title: 'Run a Business',
-    context: 'Interactive decision game for CSE 312',
+    context: 'Archived · Interactive decision game for CSE 312',
     period: 'Apr 2026',
     tech: ['React', 'TypeScript', 'Vite', 'Firebase'],
-    summary: 'A mobile-first game where left/right business choices shape four stats, with a live dashboard for the class.',
+    summary: 'A mobile-first game where left/right business choices shape four stats, with a class presentation dashboard.',
     cover: { src: '/projects/run-a-business/start-desktop.jpg', alt: 'The Run a Business start screen: a large title, Play and Presentation Mode buttons, and a card with a QR code for playing on a phone.', caption: 'The start screen, with a QR code so the audience can join from their phones.', width: 1440, height: 900 },
     coverMark: 'Left / Right',
     problem: 'A game for a class presentation: the audience plays on their phones while the presenter’s screen shows how the class played.',
@@ -105,9 +105,8 @@ export const projects: readonly Project[] = [
       { title: 'Two choices at a time', body: 'Players pick between just two options at a time. Each choice applies formula-based effects to four stats, and those stats decide the ending.' },
       { title: 'A QR code on the presentation screen', body: 'Presentation mode shows a QR code so the audience could open the game on their own phones and play during the talk.' },
     ],
-    result: 'The game is live on Vercel. Runs are stored in Firebase, and presentation mode shows the class-wide averages.',
+    result: 'Archived project. The game used Firebase to store completed runs and show class-wide averages during presentations. Screenshots and source code preserve the project; a public live demo is no longer offered.',
     links: [
-      { label: 'Live demo', href: 'https://cse-312-project-running-a-business.vercel.app' },
       { label: 'Code', href: 'https://github.com/EricTLu/CSE-312-Project-Running-a-Business-' },
     ],
     gallery: [
