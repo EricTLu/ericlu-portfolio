@@ -105,4 +105,14 @@ describe('navigation', () => {
     expect(screen.getByText(/maps and linked visualizations/)).toBeInTheDocument()
     expect(screen.queryByRole('slider')).not.toBeInTheDocument()
   })
+  it('offers a keyboard-operable animation pause control with reduced motion enabled', async () => {
+    setMedia('(prefers-reduced-motion: reduce)', true)
+    render(<ThemeProvider><RouterProvider router={createMemoryRouter(routes)} /></ThemeProvider>)
+    const pause = screen.getByRole('button', { name: 'Pause animation' })
+    pause.focus()
+    await userEvent.setup().keyboard(' ')
+    expect(screen.getByRole('button', { name: 'Resume animation' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveAccessibleName('Eric Lu')
+  })
+
 })

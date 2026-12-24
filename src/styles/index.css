@@ -65,3 +65,8 @@
 .theme-options button { display:flex; justify-content:space-between; align-items:center; width:100%; min-height:44px; padding:.6rem .75rem; background:transparent; color:inherit; border:0; border-radius:3px; font-size:.875rem; text-align:left; }
 .theme-options button:hover,.theme-options button[aria-pressed=true] { background:var(--exhibit); }
 @media(max-width:47.999rem) { .theme-options { right:auto; left:0; } }
+
+.pond-motion-control { position:absolute; z-index:3; right:var(--gutter); bottom:1rem; min-height:44px; padding:.5rem .8rem; background:var(--surface); color:var(--ink); border:1px solid var(--accent); border-radius:var(--radius-control); font-size:.8125rem; }
+.footer-policies { display:flex; flex-wrap:wrap; gap:.5rem 1rem; }.footer-policies a { display:inline-flex; min-height:24px; align-items:center; }
+.policy-page { padding-block:3rem 5rem; max-width:70ch; }.policy-page h1 { font-size:clamp(2rem,5vw,4rem); line-height:1.15; margin-bottom:2rem; }.policy-page h2 { font-size:1.4rem; margin-block:2rem 1rem; }.policy-page p { line-height:1.8; margin-block:1rem; }
+@media(max-width:47.999rem) { .footer-inner { flex-wrap:wrap; }.pond-hint { display:none; } }

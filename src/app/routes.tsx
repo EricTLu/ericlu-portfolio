@@ -1,3 +1,4 @@
+import { Policies } from '../pages/Policies'
 import { Navigate, type RouteObject } from 'react-router-dom'
 import { App } from './App'
 import { Home } from '../sections/home/Home'
@@ -10,5 +11,8 @@ export const routes: RouteObject[] = [{ element: <App />, children: [
   { path: '/projects/:slug', element: <ProjectCaseStudy /> },
   { path: '/about', element: <Navigate to="/#about" replace /> },
   { path: '/contact', element: <Navigate to="/#contact" replace /> },
+  { path: '/privacy', element: <Policies kind="privacy" /> },
+  { path: '/accessibility', element: <Policies kind="accessibility" /> },
+  { path: '/terms', element: <Policies kind="terms" /> },
   { path: '*', element: <NotFound /> },
 ] }]

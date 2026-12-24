@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Container } from '../../components/layout/Container'
 import { ProjectLink } from '../../components/projects/ProjectLink'
 import { projects } from '../../content/projects'
@@ -38,10 +38,11 @@ function useIntro(reduced: boolean) {
 
 export function Home() {
   const reduced = !!useReducedMotion()
-  const intro = useIntro(reduced)
+  const [paused, setPaused] = useState(false)
+  const intro = useIntro(reduced || paused)
   /** Sections rise into place once as they scroll into view; with reduced motion they are simply there. */
   const rise = () => reduced ? {} : {
-    initial: { opacity: 0, y: 28 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: .15 },
+    initial: { opacity: 1, y: 28 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: .15 },
     transition: { duration: .7, ease: [.22, 1, .36, 1] as const },
   }
   return <div className="home">
@@ -49,6 +50,7 @@ export function Home() {
       <canvas ref={intro.pond} className="pond-canvas" aria-hidden="true" />
       <canvas ref={intro.points} className="points-canvas" aria-hidden="true" />
       <h1 id="page-title" tabIndex={-1} className="sr-only">Eric Lu</h1>
+      <button className="pond-motion-control" type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? 'Resume animation' : 'Pause animation'}</button>
       <div ref={intro.copy} className="pond-copy">
         <p className="pond-pitch">{portfolio.pitch}</p>
         <p className="pond-detail">{portfolio.degree} · {portfolio.graduation}</p>
